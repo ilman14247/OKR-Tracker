@@ -188,7 +188,7 @@ function mainView() {
     <section class="head"><div><h2>${esc(person.name)}</h2><p>${esc(person.position)}</p></div>
       <div class="acts">${ui.user ? `<button class="btn ghost" data-a="reset" data-fid="reset">Reset</button>` : ""}<button class="btn primary" data-a="report" data-fid="report">Generate report</button></div></section>
     ${overview(kras, v, r)}${objectives(kras, v)}${kraList(pid, kras, v, r)}${reportLog(pid)}${changes(pid)}
-    <footer>${COMPANY} · ${DIVISION} · Source: Core Supply Rev3</footer></main>`;
+    <footer>${COMPANY} · ${DIVISION} · Source: Core Supply Rev3, with the SCD Retreat 2026 KR</footer></main>`;
 }
 
 function overview(kras, v, r) {
@@ -263,7 +263,7 @@ function changes(pid) {
   const cut = (s) => (String(s).length > 90 ? String(s).slice(0, 90) + "…" : s);
   const q = (x) => (x === null || x === "" ? "empty" : esc(cut(x)));
   const nos = Object.fromEntries(krasOf(pid).map((k) => [k.key, k.no]));
-  const text = (h) => h.type === "edit" ? `changed the ${FIELD[h.field]} for KRA ${String(nos[h.kra]).padStart(2, "0")} <span>${q(h.from)} → ${q(h.to)}</span>`
+  const text = (h) => h.type === "edit" ? `changed the ${FIELD[h.field]} for ${nos[h.kra] ? `KRA ${String(nos[h.kra]).padStart(2, "0")}` : "a KRA that has since been replaced"} <span>${q(h.from)} → ${q(h.to)}</span>`
     : { reset: "reset all scores, results and remarks", restore: "put back the results from before the reset", record: "recorded a report", deleteReport: `deleted a report${h.from ? ` from ${fmtDate(h.from)}` : ""}` }[h.type];
   const canRestore = (h) => ui.user && h.type === "reset" && !Object.values(ui.state.people[pid].kras).some((x) => x.score != null || x.result || x.remarks) && all.find((x) => x.type === "reset") === h;
   return `<section><div class="sec"><h3>Recent changes</h3><p>Who changed what</p></div><ul class="chg">${list.map((h) => `<li><time>${fmtDate(h.at)}, ${fmtTime(h.at)}</time><p><b>${esc(nameOf(h.by))}</b> ${text(h)}</p>${canRestore(h) ? `<button class="link" data-a="restore" data-id="${h.key}" data-fid="rs">Undo reset</button>` : ""}</li>`).join("")}</ul>${all.length > 5 ? `<button class="link" data-a="more" data-fid="more">${ui.moreChanges ? "Show fewer" : `Show more (${Math.min(all.length, 100) - 5})`}</button>` : ""}</section>`;

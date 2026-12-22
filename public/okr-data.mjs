@@ -1,4 +1,5 @@
-// OKR 2026 catalogue. Source: Core Supply Rev3 - 2026.xlsx (via the original OKR Tracker).
+// OKR 2026 catalogue. Source: Core Supply Rev3 - 2026.xlsx (via the original OKR Tracker),
+// with the last KRA replaced by the SCD Retreat 2026 KR.
 // Single source of truth: used by both the page and the server. To change a KRA,
 // weight or scoring band, edit it here once and publish again.
 // Keep each KRA key (e.g. "slaA") the same, because saved scores are filed under it.
@@ -151,12 +152,13 @@ export const CATALOGUE = {
     tactic: "Complete ≥16 hrs of specialised digital upskilling (data analytics, generative AI).",
     rubric: ["<10 hrs","10–12 hrs","13–16 hrs","17–18 hrs",">18 hrs"],
   },
-  survey: {
+  // Replaces the Employee Satisfaction Survey KRA. HR advised there is no survey in 2026.
+  retreat: {
     obj: 5,
-    title: "100% participation in Employee Satisfaction Survey within HC timeline",
-    kpi: "Participate in the employee engagement survey",
-    tactic: "Drive outreach & engagement to secure 100% participation in the survey within the Human Capital timeline.",
-    rubric: ["<40% participate","40–59% participate","60–79% participate","80–99% participate","100% participate"],
+    title: "Ensure at least 80% participation of SCD employees in the SCD Retreat 2026",
+    kpi: "At least 80% of SCD employees participate in the SCD Retreat 2026",
+    tactic: "",
+    rubric: ["Less than 59% participated","60%–79% participated","80%–89% participated","90%–99% participated","100% participated"],
   },
 };
 
@@ -164,15 +166,15 @@ export const CATALOGUE = {
 export const PEOPLE = [
   {
     id: "ILMAN", name: "Ilman", initials: "IL", position: "Lead · Core Supply",
-    kras: [["budget",5],["opexcapex",5],["ispocsedili",5],["ispoc2",5],["commneg",5],["fertilizer",5],["vendoreval",5],["slaA",5],["slaB",5],["slaC",5],["ffb",5],["datalake",5],["categorymgmt",5],["waste",5],["community",5],["bumiPart",5],["bumiSpend",5],["training",5],["digital",5],["survey",5]],
+    kras: [["budget",5],["opexcapex",5],["ispocsedili",5],["ispoc2",5],["commneg",5],["fertilizer",5],["vendoreval",5],["slaA",5],["slaB",5],["slaC",5],["ffb",5],["datalake",5],["categorymgmt",5],["waste",5],["community",5],["bumiPart",5],["bumiSpend",5],["training",5],["digital",5],["retreat",5]],
   },
   {
     id: "LIQWAN", name: "Liqwan", initials: "LQ", position: "Executive · Core Supply",
-    kras: [["budget",5],["opexcapex",5],["ispocsedili",5],["ispoc2",5],["commneg",5],["vendoreval",5],["slaA",10],["slaB",5],["slaC",5],["ffb",5],["datalake",5],["categorymgmt",5],["waste",5],["community",5],["bumiPart",5],["bumiSpend",5],["training",5],["digital",5],["survey",5]],
+    kras: [["budget",5],["opexcapex",5],["ispocsedili",5],["ispoc2",5],["commneg",5],["vendoreval",5],["slaA",10],["slaB",5],["slaC",5],["ffb",5],["datalake",5],["categorymgmt",5],["waste",5],["community",5],["bumiPart",5],["bumiSpend",5],["training",5],["digital",5],["retreat",5]],
   },
   {
     id: "ROHA", name: "Roha", initials: "RH", position: "Executive · Core Supply",
-    kras: [["budget",5],["opexcapex",5],["ispocsedili",5],["ispoc2",5],["commneg",5],["fertilizer",5],["vendoreval",5],["slaA",10],["slaB",5],["slaC",5],["datalake",5],["categorymgmt",5],["waste",5],["community",5],["bumiPart",5],["bumiSpend",5],["training",5],["digital",5],["survey",5]],
+    kras: [["budget",5],["opexcapex",5],["ispocsedili",5],["ispoc2",5],["commneg",5],["fertilizer",5],["vendoreval",5],["slaA",10],["slaB",5],["slaC",5],["datalake",5],["categorymgmt",5],["waste",5],["community",5],["bumiPart",5],["bumiSpend",5],["training",5],["digital",5],["retreat",5]],
   },
 ];
 
